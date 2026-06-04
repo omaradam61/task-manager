@@ -8,7 +8,7 @@ export async function createTask(formData: FormData) {
   const title = formData.get("title") as string;
   const content = formData.get("content") as string;
 
-  if (!title) return { error: "Title is required" };
+  if (!title) return;
 
   await db.task.create({
     data: { title, content },

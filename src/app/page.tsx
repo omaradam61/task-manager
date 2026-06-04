@@ -1,6 +1,8 @@
 import { db } from "@/lib/db";
 import { createTask, updateTask, deleteTask } from "./actions";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   // READ: Fetch all tasks from the SQLite instance directly on the server
   const tasks = await db.task.findMany({
