@@ -9,6 +9,9 @@ build:
         dockerfile: Dockerfile
 manifests:
   rawYaml:
-    - k8s/*.yaml
+    - k8s/namespace.yaml
+    - k8s/postgres-secret.yaml
+    - k8s/app-deployment.yaml
+    - k8s/app-service.yaml
 deploy:
   kubectl: {}

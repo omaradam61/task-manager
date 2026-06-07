@@ -19,7 +19,7 @@ spec:
           command:
             - sh
             - -c
-            - until nc -z postgres 5432; do echo waiting for postgres; sleep 2; done
+            - until nc -z 192.168.100.62 5432; do echo waiting for postgres; sleep 2; done
         - name: migrate
           image: nextjs-server-crud
           command: ["npx", "prisma", "migrate", "deploy"]
