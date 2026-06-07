@@ -1,17 +1,32 @@
 import { db } from "@/lib/db";
+import { logger } from "@/lib/logger";
 import { createTask, updateTask, deleteTask } from "./actions";
+import { TestErrorButtons } from "./test-error-buttons";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  // READ: Fetch all tasks from the SQLite instance directly on the server
-  const tasks = await db.task.findMany({
-    orderBy: { createdAt: "desc" },
-  });
+  const start = performance.now();
+  let tasks;
+  try {
+    tasks = await db.task.findMany({ orderBy: { createdAt: "desc" } });
+    logger.info(
+      { route: "/", taskCount: tasks.length, durationMs: Math.round(performance.now() - start) },
+      "page rendered",
+    );
+  } catch (err) {
+    logger.error(
+      { route: "/", err, durationMs: Math.round(performance.now() - start) },
+      "page render failed",
+    );
+    throw err;
+  }
 
   return (
     <main className="max-w-2xl mx-auto p-6 space-y-8">
       <h1 className="text-3xl font-bold tracking-tight">Task Manager</h1>
+
+      <TestErrorButtons />
 
       {/* CREATE FORM */}
       <section className="bg-gray-50 p-4 rounded-xl border border-gray-200">
